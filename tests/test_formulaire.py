@@ -134,3 +134,20 @@ def test_un_anonyme_est_renvoyer_a_la_conexion_si_il_tente_de_publier_une_offre(
     assert response.status_code == 302
     assert response.headers["Location"].startswith("/comptes/login")
     assert not Offre.objects.exists()
+
+def test_un_etudiant_na_pas_le_droit_de_publier_une_offre(client, entreprise,etudiant):
+    client.force_login(etudiant.user)
+    response = client.post(
+        reverse(
+            "stages:publier_offre",
+            args=[entreprise.id],
+        ),
+        data={"titre":"ok ok",
+            "date_debut":"2026-12-6",
+            "date_fin":"2027-12-12",
+            "description":"Description de l'offre",
+            "nb_places":5},
+    )
+
+    assert response.status_code == 403
+    assert not Offre.objects.exists()

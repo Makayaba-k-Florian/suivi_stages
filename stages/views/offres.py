@@ -25,6 +25,7 @@ def detail_offre(request, id_offre: int):
     return render(request, "stages/detail_offre.html", {"offre": offre})
 
 @login_required
+@permission_required('stages.add_offre', raise_exception=True)
 def publier_offre(request, entreprise_id: int):
     entreprise = get_object_or_404(Entreprise, pk=entreprise_id)
     competences = Competence.objects.all()
