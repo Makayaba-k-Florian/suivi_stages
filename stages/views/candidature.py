@@ -1,18 +1,23 @@
 
 
 
+
+
 from django.shortcuts import get_object_or_404, redirect, render
 
-from stages.models import candidature, entreprise
-
-from ..models import Offre, Entreprise, Competence,Etudiant,Candidature
+from ..models import Offre, Entreprise, Competence,Etudiant,Candidature,candidature, entreprise
 
 from django.http import HttpResponse, request
 from ..forms import CandidatureForm,StatutCandidatureForm
+from django.contrib.auth.decorators import login_required,permission_required
 
 
-def candidater_offre(request,offre_id,etudiant_id):
-    etudiant = get_object_or_404(Etudiant,pk=etudiant_id)
+
+@login_required
+@permission_required("stages.add_candidature",raise_exception=True)
+def candidater_offre(request,offre_id):
+
+    etudiant = get_object_or_404(Etudiant,user=request.user)
     offre = get_object_or_404(Offre,pk=offre_id)
     try:
         candidature = Candidature.objects.get(etudiant=etudiant,offre=offre)
@@ -37,13 +42,18 @@ def candidater_offre(request,offre_id,etudiant_id):
         {"etudiant": etudiant, "offre": offre,"form":form},
     )
 
+@login_required
+@permission_required("stages.change_candidature",raise_exception=True)
 def changer_statut(request, candidature_id):
-    candidature1 = get_object_or_404(Candidature, pk=candidature_id)
+    user = request.user
+    candidature1 = get_object_or_404(
+        Candidature, 
+        pk=candidature_id,
+        offre__entreprise__tuteurs__user=user)
     if request.method != "POST":
         return redirect("stages:detail_offre", id_offre=candidature1.offre.id)
     print(request.POST)
     form = StatutCandidatureForm(request.POST,instance=candidature1)
-    print(form)
     if form.is_valid():
         form.save()
         

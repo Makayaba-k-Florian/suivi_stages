@@ -4,6 +4,7 @@ from ..models import Offre, Entreprise, Competence
 
 from django.http import HttpResponse
 from ..forms import OffreForm
+from django.contrib.auth.decorators import login_required,permission_required
 
 # Create your views here.
 
@@ -23,7 +24,7 @@ def detail_offre(request, id_offre: int):
 
     return render(request, "stages/detail_offre.html", {"offre": offre})
 
-
+@login_required
 def publier_offre(request, entreprise_id: int):
     entreprise = get_object_or_404(Entreprise, pk=entreprise_id)
     competences = Competence.objects.all()

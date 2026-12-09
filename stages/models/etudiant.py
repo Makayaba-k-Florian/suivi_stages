@@ -1,12 +1,14 @@
 from django.db import models
 from .personne import Personne 
 from .competence import Competence
-
+from django.conf import settings 
 
 
 class Etudiant(Personne):
 
-
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,on_delete=models.PROTECT,
+    )
     matricule = models.CharField(max_length=120)
     promotion = models.PositiveSmallIntegerField(
         help_text='2026'

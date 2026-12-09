@@ -14,6 +14,17 @@
       <nav>
         <a href="{% url 'stages:liste_offres' %}">Offres</a>
         <a href="{% url 'stages:liste_entreprises' %}">Entreprises</a>
+
+        {% if user.is_authenticated %}
+          
+          <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            {{user.username}}
+            <button>Deconnexion</button>
+          </form>
+        {%else%}
+          <a href="{% url 'login' %}">Connexion</a>
+        {% endif %}
         
       </nav>
     </header>

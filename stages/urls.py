@@ -18,10 +18,8 @@ urlpatterns = [
      path('offres/publier/<int:entreprise_id>',
           views.publier_offre,
           name= 'publier_offre'),
-     path('offres/<int:offre_id>/<int:etudiant_id>/candidater',
-               views.candidater_offre,
-               name= 'candidater_offre'),
-     path('offres/<int:offre_id>/<int:etudiant_id>/candidater',
+     
+     path('offres/<int:offre_id>/candidater',
                     views.candidater_offre,
                     name= 'candidater_offre'),
      path('candidatures/<int:candidature_id>/changer_statut',
