@@ -24,7 +24,7 @@ def group_etudiant(db):
 def group_tuteurs(db):
    group_tuteurs = Group.objects.create(name="tuteurs")
    group_tuteurs.permissions.set(
-       [Permission.objects.get(codename='change_candidature')]
+       [Permission.objects.get(codename='change_candidature'),Permission.objects.get(codename='add_offre')]
    )
    return group_tuteurs
 
@@ -90,7 +90,7 @@ def etudiant2(db,group_etudiant):
 @pytest.fixture
 def tuteur(entreprise,group_tuteurs):
     user = get_user_model().objects.create_user(
-        username="testuser", password="testpassword", email="testuser@example.com"
+        username="testuser_tuteur", password="testpassword", email="testuser@example.com"
     )
     tut_1 = TuteurEntreprise.objects.create(
         user=user,

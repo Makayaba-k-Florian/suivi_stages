@@ -26,8 +26,8 @@ def detail_offre(request, id_offre: int):
 
 @login_required
 @permission_required('stages.add_offre', raise_exception=True)
-def publier_offre(request, entreprise_id: int):
-    entreprise = get_object_or_404(Entreprise, pk=entreprise_id)
+def publier_offre(request):
+    entreprise = get_object_or_404(Entreprise,tuteurs__user=request.user)
     competences = Competence.objects.all()
 
     if request.method == "POST":

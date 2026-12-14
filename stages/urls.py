@@ -15,7 +15,7 @@ urlpatterns = [
      path('/oentreprises/<int:id_entreprise>/detail',views.detail_entreprise,
                      name= 'detail_entreprise'),
 
-     path('offres/publier/<int:entreprise_id>',
+     path('offres/publier/',
           views.publier_offre,
           name= 'publier_offre'),
      
