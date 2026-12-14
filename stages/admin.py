@@ -10,6 +10,8 @@ from .models import EnseignantReferent
 from .models import Competence
 from .models import Stage
 from .models import Candidature
+from .models import Convention
+
 
 
 @admin.register(Entreprise)
@@ -55,4 +57,9 @@ class CandidatureAdmin(admin.ModelAdmin):
 class StageAdmin(admin.ModelAdmin): 
     list_display = ["sujet",]
     search_fields = ["sujet",]
-    
+
+
+@admin.register(Convention)
+class ConventionAdmin(admin.ModelAdmin):
+    list_display = ["numero", "stage"]
+    search_fields = ["numero", "stage"]
