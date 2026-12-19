@@ -7,25 +7,31 @@
         Suivi stages
       {% endblock %}
     </title>
-    <link rel="stylesheet" href="{% static 'stages/style.css' %}" />
+    <link rel="stylesheet" href="{% static 'stages/tailwind.css' %}" />
   </head>
-  <body>
-    <header>
-      <nav>
-        <a href="{% url 'stages:liste_offres' %}">Offres</a>
-        <a href="{% url 'stages:liste_entreprises' %}">Entreprises</a>
-
+  <body class="p-4" >
+    <header  >
+      <nav class="flex space-x-4 items-center mb-4 bg-gray-100 p-4 rounded-lg shadow-md">
+        <a href="{% url 'stages:liste_offres' %}" class="text-blue-500 hover:text-blue-700">Offres</a>
+        <a href="{% url 'stages:liste_entreprises' %}" class="text-blue-500 hover:text-blue-700">Entreprises</a>
+        {% if perms.stages.add_offre %}
+          <a href="{% url 'stages:publier_offre' %}" class="text-blue-500 hover:text-blue-700">
+            <button type="button" class="primary">publier offre</button>
+          </a>
+        {% endif %}
         {% if user.is_authenticated %}
           
-          <form method="POST" action="{% url 'logout' %}">
+          <form method="POST" action="{% url 'logout' %}" class="ml-auto">
             {% csrf_token %}
             {{user.username}}
-            <button>Deconnexion</button>
+            <button class="secondary">Deconnexion</button>
           </form>
         {%else%}
-          <a href="{% url 'login' %}">Connexion</a>
+          <a href="{% url 'login' %}" class="text-blue-500 hover:text-blue-700">Connexion</a>
         {% endif %}
         
+        
+
       </nav>
     </header>
 

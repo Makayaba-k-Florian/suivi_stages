@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+    --color-ifnti:#00a0;
+}
+
+@layer components {
+    .primary {
+        @apply bg-blue-500 text-white font-semibold py-2 px-4 rounded hover:bg-blue-600;
+    }
+
+    .secondary {
+        @apply bg-gray-500 text-white font-semibold py-2 px-4 rounded hover:bg-gray-600;
+    }
+
+    .champ { @apply mb-4}
+    .champ > label {@apply mb-1 block font-semibold;}
+    .champ input, .champ select {@apply w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500;}
+}

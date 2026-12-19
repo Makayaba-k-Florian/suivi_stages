@@ -4,12 +4,12 @@
 {% endblock %}
 
 {% block contenu %}
-  <h1>Offres</h1>
+  <h1 class="h1">Offres</h1>
   <div></div>
 
-  <table border="2">
+  <table  class="border  border-gray-300 table-auto border-collapse w-full">
     <thead>
-      <tr>
+      <tr class="bg-gray-200">
         <th>Titre</th>
         <th>Dalais</th>
         <th>Nombres de places</th>
@@ -19,7 +19,7 @@
     </thead>
     <tbody>
       {% for offre in offres %}
-        <tr>
+        <tr class="border-b border-gray-300 {% if offre.date_fin < today %}bg-red-100{% endif %} {% if offre.date_fin >= today and offre.date_debut <= today %}bg-green-100{% endif %} hover:bg-gray-100">
           <td><a href="{% url 'stages:detail_offre' offre.id %}">{{ offre.titre }}</a></td>
           <td>{{ offre.date_debut }} - {{ offre.date_fin }}</td>
           <td>{{ offre.nb_places }}</td>

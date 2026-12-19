@@ -25,4 +25,7 @@ urlpatterns = [
      path('candidatures/<int:candidature_id>/changer_statut',
                     views.changer_statut,
                     name= 'changer_statut'),
+     path('stages/<int:id_stage>/convention.pdf',
+          views.convention_pdf,
+          name='telecharger_convention')
 ]

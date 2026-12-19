@@ -41,6 +41,7 @@
                 <li>-{{ candidature.etudiant.nom }} {{ candidature.etudiant.prenom }} - {{ candidature.date_depot|date:"d F Y" }} 
 
                     {% if candidature.statut == 'déposée' %}
+                        {% include "stages/composants/badge.html"  with text="d" couleur="red" %}
                         <form method="POST" action="{% url 'stages:changer_statut' candidature.pk %}">
                             {% csrf_token %}
                             <button name="statut" value='refuseé'>Refuser</button>
