@@ -1,5 +1,212 @@
-{% extends 'stages/base.html' %} {% block titre %} Convention {% endblock %}
-{% block contenu %}
-<h1>convention</h1>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Convention de Stage - {{ etudiant.nom }} {{ etudiant.prenom }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 1.5cm 2cm;
+        }
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 11.5pt;
+            line-height: 1.45;
+            color: #111;
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            font-size: 16pt;
+            text-transform: uppercase;
+            margin: 0 0 5px 0;
+            letter-spacing: 1px;
+        }
+        .header p {
+            margin: 0;
+            font-size: 10.5pt;
+            font-style: italic;
+        }
+        .parties-container {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .parties-container td {
+            width: 33.33%;
+            vertical-align: top;
+            border: 1px solid #444;
+            padding: 8px;
+            font-size: 10pt;
+        }
+        .parties-container h3 {
+            margin: 0 0 6px 0;
+            font-size: 10.5pt;
+            text-transform: uppercase;
+            background-color: #f0f0f0;
+            padding: 3px 5px;
+            border-bottom: 1px solid #ccc;
+        }
+        .article {
+            margin-bottom: 14px;
+            text-align: justify;
+        }
+        .article-title {
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 11pt;
+            margin-bottom: 4px;
+            color: #000;
+        }
+        .info-list {
+            margin: 4px 0 4px 20px;
+            padding: 0;
+        }
+        .info-list li {
+            margin-bottom: 3px;
+        }
+        .signatures {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            page-break-inside: avoid;
+        }
+        .signatures td {
+            width: 33.33%;
+            vertical-align: top;
+            border: 1px solid #444;
+            padding: 8px;
+            height: 110px;
+            font-size: 10pt;
+        }
+        .signatures strong {
+            display: block;
+            margin-bottom: 4px;
+            text-align: center;
+        }
+        .mention {
+            font-size: 8.5pt;
+            font-style: italic;
+            color: #444;
+            text-align: center;
+            display: block;
+        }
+        .date-lieu {
+            text-align: right;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
 
-{% endblock %}
+    <div class="header">
+        <h1>Convention de Stage Académique</h1>
+        <p>Année universitaire : {{ annee_universitaire|default:"2025 - 2026" }}</p>
+    </div>
+
+    <p><strong>Entre les soussignés :</strong></p>
+
+    <!-- Bloc des 3 parties prenantes -->
+    <table class="parties-container">
+        <tr>
+            <td>
+                <h3>1. L'Établissement</h3>
+                <strong>Nom :</strong> {{ etablissement.nom|default:"Institut de Formation" }}<br>
+                <strong>Adresse :</strong> {{ etablissement.adresse|default:"Sokodé, Togo" }}<br>
+                <strong>Tél / Email :</strong> {{ etablissement.contact|default:"..." }}<br>
+                <strong>Représenté par :</strong> {{ etablissement.representant|default:"Le Directeur" }}<br>
+                <strong>Tuteur académique :</strong> {{ tuteur_ecole.nom|default:"..." }}
+            </td>
+            <td>
+                <h3>2. L'Organisme d'Accueil</h3>
+                <strong>Raison sociale :</strong> {{ entreprise.nom }}<br>
+                <strong>Secteur :</strong> {{ entreprise.secteur }}<br>
+                <strong>Adresse / Ville :</strong> {{ entreprise.ville }}<br>
+                <strong>Contact :</strong> {{ entreprise.contact }}<br>
+                <strong>Représenté par :</strong> {{ entreprise.representant|default:"Le Responsable" }}<br>
+                <strong>Maître de stage :</strong> {{ tuteur_entreprise.nom|default:"..." }}
+            </td>
+            <td>
+                <h3>3. Le / La Stagiaire</h3>
+                <strong>Nom & Prénoms :</strong> {{ etudiant.nom }} {{ etudiant.prenom }}<br>
+                <strong>Date de naissance :</strong> {{ etudiant.date_naissance|default:"..." }}<br>
+                <strong>Filière / Niveau :</strong> {{ etudiant.filiere|default:"Informatique" }}<br>
+                <strong>Adresse :</strong> {{ etudiant.adresse|default:"..." }}<br>
+                <strong>Téléphone :</strong> {{ etudiant.telephone|default:"..." }}<br>
+                <strong>Email :</strong> {{ etudiant.email }}
+            </td>
+        </tr>
+    </table>
+
+    <!-- Articles de la convention -->
+    <div class="article">
+        <div class="article-title">Article 1 : Objet de la convention</div>
+        La présente convention règle les rapports entre l'établissement d'enseignement, l'organisme d'accueil et le stagiaire dans le cadre d'un stage obligatoire de formation visant à mettre en pratique les connaissances théoriques acquises durant le cursus universitaire.
+    </div>
+
+    <div class="article">
+        <div class="article-title">Article 2 : Sujet et objectifs du stage</div>
+        Le stage porte sur la mission suivante : <strong>« {{ offre.titre }} »</strong>.<br>
+        <em>Description des activités confiées :</em> {{ offre.description }}
+    </div>
+
+    <div class="article">
+        <div class="article-title">Article 3 : Durée, horaires et lieu du stage</div>
+        <ul class="info-list">
+            <li><strong>Période :</strong> Du <strong>{{ offre.date_debut|date:"d/m/Y" }}</strong> au <strong>{{ offre.date_fin|date:"d/m/Y" }}</strong>.</li>
+            <li><strong>Lieu d'exécution :</strong> Dans les locaux de l'entreprise situés à {{ entreprise.ville }}.</li>
+            <li><strong>Horaires :</strong> Le stagiaire est soumis aux horaires en vigueur au sein de l'organisme d'accueil.</li>
+        </ul>
+    </div>
+
+    <div class="article">
+        <div class="article-title">Article 4 : Encadrement et suivi</div>
+        Pendant la durée du stage, le stagiaire bénéficie d'un double encadrement assuré conjointement par le maître de stage désigné par l'organisme d'accueil et par l'enseignant tuteur désigné par l'établissement.
+    </div>
+
+    <div class="article">
+        <div class="article-title">Article 5 : Statut et gratification</div>
+        Le stagiaire conserve son statut d'étudiant et ne peut prétendre à un salaire. Toutefois, l'organisme d'accueil peut lui allouer une indemnité ou gratification forfaitaire à titre d'encouragement ou de prise en charge des frais de transport et de restauration : <strong>{{ convention.gratification|default:"Néant / Selon accord interne" }}</strong>.
+    </div>
+
+    <div class="article">
+        <div class="article-title">Article 6 : Discipline et confidentialité</div>
+        Durant son stage, l'étudiant est soumis au règlement intérieur de l'organisme d'accueil (horaires, hygiène, sécurité). Il est tenu à une stricte obligation de réserve et de confidentialité concernant les informations, données, codes sources ou documents internes auxquels il aura accès.
+    </div>
+
+    <div class="article">
+        <div class="article-title">Article 7 : Fin de stage et rapport</div>
+        À l'issue du stage, l'organisme d'accueil remet au stagiaire une attestation de fin de stage précisant la nature et la durée des travaux effectués. Le stagiaire rédige un rapport de stage qui fera l'objet d'une soutenance devant un jury.
+    </div>
+
+    <div class="date-lieu">
+        Fait à {{ entreprise.ville|default:"Sokodé" }}, le {{ date_signature|date:"d/m/Y" }} en trois (3) exemplaires originaux.
+    </div>
+
+    <!-- Tableau des signatures -->
+    <table class="signatures">
+        <tr>
+            <td>
+                <strong>Pour l'Établissement</strong>
+                <span class="mention">(Signature et cachet)</span>
+            </td>
+            <td>
+                <strong>Pour l'Organisme d'Accueil</strong>
+                <span class="mention">(Signature et cachet)</span>
+            </td>
+            <td>
+                <strong>Le / La Stagiaire</strong>
+                <span class="mention">(Signature précédée de « Lu et approuvé »)</span>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

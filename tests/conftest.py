@@ -20,7 +20,7 @@ from stages.models.stage import Stage
 def group_etudiant(db):
     group_etudiants = Group.objects.create(name="etudiant")
     group_etudiants.permissions.set(
-        [Permission.objects.get(codename="add_candidature")]
+        [Permission.objects.get(codename="add_candidature"),Permission.objects.get(codename="view_convention")]
     )
     return group_etudiants
 

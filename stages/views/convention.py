@@ -13,7 +13,7 @@ from weasyprint import HTML
 @login_required
 @permission_required("stages.view_convention", raise_exception=True)
 def convention_pdf(request, id_stage):
-    stage = get_object_or_404(Stage, pk=id_stage)
+    stage = get_object_or_404(Stage, pk=id_stage,etudiants__user=request.user)
 
     html_string = render_to_string(
         "stages/convention_pdf.html",
